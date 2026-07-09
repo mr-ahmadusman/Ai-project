@@ -1,0 +1,294 @@
+# Lovable AI Build Prompt — Complete Frontend (React + Vite + TypeScript)
+
+Copy everything below into Lovable as a single prompt.
+
+---
+
+## PROJECT OVERVIEW
+
+Build a **complete, production-quality FRONTEND ONLY** web application called an **AI Career Assistant Platform** (resume analysis, resume building, mock interviews, cover letter generation, skill gap analysis) using **React + Vite + TypeScript + Tailwind CSS**. Do NOT build backend logic — only build the frontend UI, routing, mock/dummy data, context, and API-call scaffolding (Axios instance + API files) that will later connect to a real backend. Every screen must be fully designed, responsive, and polished — no placeholder/blank pages.
+
+The app has **three sections** with **two distinct color schemes**:
+
+1. **Public Section + User Dashboard Section** → share ONE color scheme (see below).
+2. **Admin Dashboard Section** → uses a SEPARATE, distinct color scheme (see below).
+
+---
+
+## COLOR SCHEMES (STRICT — apply exactly)
+
+### 1) Public Pages + User Dashboard — "Dark Azure" theme
+- Primary Dark: `#003152` (deep navy blue) — used for navbar, sidebar, headings, primary buttons, footer background
+- Accent Light: `#ADDFF1` (light sky/dark-azure tint) — used for backgrounds, cards, hover states, secondary buttons, chart accents, badges
+- Supporting neutrals: white `#FFFFFF`, soft gray `#F5F9FC` for section backgrounds, dark slate `#1E293B` for body text
+- Buttons: primary button = solid `#003152` background with white text, hover slightly lighter (`#0A4A73`); secondary/outline button = `#ADDFF1` background with `#003152` text, hover darker tint (`#8FCBE8`)
+- Success/Error/Warning badges use standard green/red/amber but muted to match the palette
+
+### 2) Admin Dashboard — "Spring Green / Deep Teal" theme
+- Primary Accent: `#02F5A1` (spring green) — used for primary buttons, active nav highlights, key stats, chart lines/bars, icons
+- Primary Dark Background: `#07191E` (near-black deep teal) — used for sidebar, navbar, page background, cards (as dark cards with subtle lighter borders)
+- Supporting neutrals: card surface `#0F2A2F`, border `#1C3A40`, text primary `#E6FDF6`, text muted `#8FB5AE`
+- Buttons: primary button = `#02F5A1` background with `#07191E` (dark) text, hover glow effect; destructive buttons (block/delete) = muted red `#F5474E` on dark card
+- This should feel like a modern dark-mode admin analytics dashboard (SaaS style), completely different visual identity from the public/user side
+
+Do not mix the two palettes. Admin section must feel like a totally separate dark-mode product from the public/user light-navy section.
+
+---
+
+## TECH STACK & GLOBAL SETUP
+
+- React + Vite + TypeScript
+- Tailwind CSS with custom theme config extending the two color palettes as CSS variables / Tailwind color tokens (e.g. `azure-dark`, `azure-light`, `admin-bg`, `admin-accent`)
+- React Router v6 for routing
+- Recharts for all charts/graphs
+- Axios for API scaffolding
+- React Context API for auth state
+- React Hook Form (or controlled forms) + basic validation for all forms
+- Lucide-react for icons
+- Framer Motion (optional) for subtle animations/transitions on cards, modals, page load
+- Fully responsive (mobile, tablet, desktop) for every single page
+- Include loading skeletons, empty states, and toast/snackbar notifications (success/error) across the app
+- Use dummy/mock JSON data arrays where backend data would appear, structured realistically, so the UI looks fully populated
+
+---
+
+## FOLDER STRUCTURE (follow exactly)
+
+```
+Frontend/
+├── src/
+│   ├── pages/
+│   │   ├── public/
+│   │   │   ├── Home.tsx
+│   │   │   ├── About.tsx
+│   │   │   ├── Pricing.tsx
+│   │   │   ├── Login.tsx
+│   │   │   └── Signup.tsx
+│   │   ├── user/
+│   │   │   ├── Dashboard.tsx
+│   │   │   ├── ResumeAnalyzer.tsx
+│   │   │   ├── ResumeBuilder.tsx
+│   │   │   ├── MockInterview.tsx
+│   │   │   ├── CoverLetter.tsx
+│   │   │   ├── SkillGap.tsx
+│   │   │   └── Profile.tsx
+│   │   └── admin/
+│   │       ├── AdminDashboard.tsx
+│   │       ├── ManageUsers.tsx
+│   │       ├── ManageJobRoles.tsx
+│   │       └── Analytics.tsx
+│   ├── components/
+│   │   ├── layout/
+│   │   │   ├── PublicNavbar.tsx
+│   │   │   ├── PublicFooter.tsx
+│   │   │   ├── UserSidebar.tsx
+│   │   │   └── AdminSidebar.tsx
+│   │   ├── ui/           (buttons, cards, modals, loaders, badges, inputs, tables)
+│   │   ├── ResumeUploadBox.tsx
+│   │   ├── ATSScoreCard.tsx
+│   │   ├── ChatBubble.tsx
+│   │   └── ScoreChart.tsx
+│   ├── routes/
+│   │   ├── AppRoutes.tsx
+│   │   └── ProtectedRoute.tsx
+│   ├── context/
+│   │   └── AuthContext.tsx
+│   ├── api/
+│   │   ├── axiosInstance.ts
+│   │   ├── authApi.ts
+│   │   ├── resumeApi.ts
+│   │   ├── interviewApi.ts
+│   │   └── adminApi.ts
+│   └── App.tsx
+├── .env
+├── package.json
+├── vite.config.ts
+└── tsconfig.json
+```
+
+---
+
+## PAGE-BY-PAGE REQUIREMENTS
+
+### 🌐 PUBLIC SECTION (no login required, Azure theme)
+
+**Home.tsx**
+- Hero section: bold headline, subheading, "Get Started" and "Learn More" CTA buttons (primary = `#003152`, secondary outline = `#ADDFF1`)
+- Features overview section: 4-6 feature cards (Resume Analyzer, Resume Builder, Mock Interview AI, Cover Letter Generator, Skill Gap Analysis) each with icon, title, short description
+- "How it works" 3-step section
+- Testimonials section with 3-4 dummy testimonial cards (name, role, avatar placeholder, quote, star rating)
+- Stats strip (e.g. "10,000+ resumes analyzed", "95% ATS pass rate") with animated counters
+- Final CTA banner before footer
+- Use `PublicNavbar` and `PublicFooter`
+
+**About.tsx**
+- Platform mission/vision statement section
+- "Why we built this" story section
+- Team section (optional dummy team cards)
+- Values/benefits grid
+
+**Pricing.tsx**
+- 3 pricing tier cards (Free, Pro, Premium) — all can show "Free" for now, but design as if paid plans exist
+- Feature comparison table below the cards
+- FAQ accordion section
+
+**Login.tsx**
+- Centered card form: email + password fields, show/hide password toggle, "Remember me" checkbox, "Forgot password" link
+- Client-side validation (empty fields, email format)
+- On submit: call `authApi.ts` login function, save token (localStorage) via `AuthContext`, redirect based on role (`user` → `/dashboard`, `admin` → `/admin/dashboard`)
+- Error toast on invalid credentials
+- Link to Signup page
+- Split-screen layout: left = branding/illustration panel in `#003152`, right = form panel in white
+
+**Signup.tsx**
+- Form: full name, email, password, confirm password, role selector (optional, default "user")
+- Client-side validation + password strength indicator
+- On submit: call `authApi.ts` signup, auto-login, redirect to `/dashboard`
+- Same split-screen branding layout as Login
+
+---
+
+### 👤 USER DASHBOARD (protected, Azure theme, uses `UserSidebar`)
+
+**Dashboard.tsx**
+- Top welcome banner with user name and quick stats cards: total resumes analyzed, total interviews taken, average ATS score, current streak
+- `ScoreChart` component showing score trend over time (line chart)
+- Recent activity table/list (last 5 actions: resume analyzed, interview taken, cover letter generated — with date and status badge)
+- Quick action buttons/cards linking to each tool (Resume Analyzer, Builder, Mock Interview, Cover Letter, Skill Gap)
+
+**ResumeAnalyzer.tsx**
+- `ResumeUploadBox` (drag-and-drop, PDF/DOCX file type validation UI, upload progress bar)
+- Job description textarea input
+- "Analyze" button (loading state while "processing")
+- Results section (shown after mock analysis): `ATSScoreCard` (circular progress showing score %), missing keywords shown as removable/highlighted chip badges, strengths list, improvement suggestions list, all in styled cards
+- Downloadable/shareable report button (UI only)
+
+**ResumeBuilder.tsx**
+- Multi-section form: Personal Info, Experience (repeatable field groups, add/remove), Education (repeatable), Skills (tag input), Certifications
+- "Improve with AI" button next to each section (shows loading spinner then mock improved text)
+- Live preview panel (split-screen: form left, resume preview right) styled like an actual resume template
+- Multiple resume template style options (2-3 selectable templates)
+- "Download PDF" button (UI only, can trigger browser print-to-pdf or just be a styled button)
+
+**MockInterview.tsx**
+- Step 1: Job role dropdown selector + difficulty level selector + "Start Interview" button
+- Step 2: Chat-style interface using `ChatBubble` — AI asks question (left-aligned bubble, azure-light background), user types answer in input box at bottom and sends (right-aligned bubble, dark azure background), typing indicator while "AI thinks"
+- Step 3: After interview ends, show a results/feedback screen — overall score, per-question feedback cards, strengths/weaknesses, "Try Again" button
+
+**CoverLetter.tsx**
+- Job description paste textarea + company name/role input fields
+- "Generate" button with loading state
+- Result: editable rich text box showing the generated cover letter
+- Toolbar with "Copy to Clipboard" and "Download" buttons
+- Tone selector (Professional / Friendly / Confident) as pill buttons before generating
+
+**SkillGap.tsx**
+- Job role selector dropdown at top
+- Table with 3 columns: "Your Skill", "Required Skill", "Status" (Have = green badge / Missing = red badge)
+- Progress bar showing overall skill match %
+- Below table: recommended course/resource cards (title, platform, link button) for missing skills
+
+**Profile.tsx**
+- Profile picture upload with circular preview + change/remove buttons
+- Name/email update form
+- Change password form (current, new, confirm)
+- Account stats summary
+- Danger zone card: "Delete Account" button with confirmation modal
+
+---
+
+### 🛠️ ADMIN DASHBOARD (protected, Spring Green/Deep Teal theme, uses `AdminSidebar`)
+
+**AdminDashboard.tsx**
+- Overview stat cards (dark cards with `#02F5A1` accent numbers/icons): Total Users, Total Resumes Analyzed, Total Interviews Conducted, Total Cover Letters Generated
+- Activity graph (`ScoreChart` reused, line/area chart with `#02F5A1` stroke on dark background) showing platform usage over last 30 days
+- Recent signups table (name, email, date, status badge)
+
+**ManageUsers.tsx**
+- Full data table: Name, Email, Join Date, Status (Active/Blocked badge), Actions column
+- Row actions: Block/Unblock toggle button, Delete button (with confirmation modal)
+- Search bar + filter dropdown (by status/role) + pagination controls
+- Bulk select checkboxes with bulk action bar (optional)
+
+**ManageJobRoles.tsx**
+- Table listing job roles used in the Mock Interview dropdown (Role Name, Category, Questions Count, Actions)
+- "Add New Role" button opens a modal form (role name, category, description)
+- Edit (inline or modal) and Delete (confirmation modal) actions per row
+
+**Analytics.tsx**
+- Multiple chart cards: daily signups (bar chart), most analyzed job roles (horizontal bar/pie chart), average ATS scores over time (line chart), interview completion rate (donut chart)
+- Date range filter (Last 7 days / 30 days / 90 days / Custom)
+- Export report button (UI only)
+
+---
+
+## SHARED COMPONENTS — DETAILED SPEC
+
+- **PublicNavbar.tsx** — logo left, nav links center (Home, About, Pricing), Login/Signup buttons right (azure theme), sticky on scroll, mobile hamburger menu
+- **PublicFooter.tsx** — dark `#003152` background, logo, quick links columns, social icons, copyright line, newsletter input (UI only)
+- **UserSidebar.tsx** — collapsible sidebar, azure theme, icons + labels for each user page, active-route highlight, user avatar + name at bottom with logout button
+- **AdminSidebar.tsx** — collapsible sidebar, dark teal `#07191E` background with `#02F5A1` active-state highlights, icons + labels for each admin page, admin avatar + logout at bottom — visually distinct from UserSidebar
+- **ResumeUploadBox.tsx** — reusable drag-and-drop zone, file type/size validation UI, selected file preview with remove button, upload progress bar
+- **ATSScoreCard.tsx** — circular progress ring showing score/100, color changes based on score range (red <50, amber 50-75, green 75+, but tinted to match section theme), label underneath
+- **ChatBubble.tsx** — props for sender type (user/ai), styled bubble with tail, timestamp, avatar icon
+- **ScoreChart.tsx** — reusable Recharts line/bar/area chart component accepting data + color props so it can be reused in both azure (user) and spring-green (admin) themes
+
+Also build a small `ui/` library: `Button`, `Card`, `Modal`, `Badge`, `Input`, `Textarea`, `Select`, `Table`, `Skeleton/Loader`, `Toast` — all theme-aware (accept a `variant` prop like `public`, `user`, `admin` where relevant, or inherit theme automatically from context/route).
+
+---
+
+## LOGIC FILES (no UI, functionality only)
+
+- **AuthContext.tsx** — holds `user`, `token`, `role`, `isAuthenticated`; exposes `login()`, `logout()`, `signup()` functions; persists token to localStorage; wraps the whole app
+- **ProtectedRoute.tsx** — checks token presence and role match; redirects unauthenticated users to `/login`; redirects wrong-role users to their correct dashboard or a 403 page
+- **axiosInstance.ts** — sets base URL from `.env` (`VITE_API_BASE_URL`), attaches `Authorization: Bearer <token>` header automatically via interceptor, handles 401 responses by logging out
+- **authApi.ts** — `login()`, `signup()`, `logout()`, `getCurrentUser()` functions (return typed promises, ready to plug into real backend)
+- **resumeApi.ts** — `analyzeResume()`, `buildResume()`, `getResumeHistory()`
+- **interviewApi.ts** — `startInterview()`, `submitAnswer()`, `getInterviewResults()`
+- **adminApi.ts** — `getUsers()`, `blockUser()`, `deleteUser()`, `getAnalytics()`, `manageJobRoles()`
+
+All API files should be fully typed with TypeScript interfaces for requests/responses, even though they currently call mock/dummy endpoints or return mock data (so integration with a real backend later is a drop-in replacement).
+
+---
+
+## ROUTING (AppRoutes.tsx)
+
+```
+/                      → Home
+/about                 → About
+/pricing               → Pricing
+/login                 → Login
+/signup                → Signup
+
+/dashboard             → Dashboard (protected: role=user)
+/resume-analyzer       → ResumeAnalyzer (protected: role=user)
+/resume-builder        → ResumeBuilder (protected: role=user)
+/mock-interview        → MockInterview (protected: role=user)
+/cover-letter          → CoverLetter (protected: role=user)
+/skill-gap             → SkillGap (protected: role=user)
+/profile               → Profile (protected: role=user)
+
+/admin/dashboard        → AdminDashboard (protected: role=admin)
+/admin/users             → ManageUsers (protected: role=admin)
+/admin/job-roles         → ManageJobRoles (protected: role=admin)
+/admin/analytics         → Analytics (protected: role=admin)
+```
+
+All protected routes go through `ProtectedRoute.tsx`. Unknown routes → styled 404 page matching the current theme context.
+
+---
+
+## QUALITY & POLISH REQUIREMENTS
+
+1. Every page must be **fully designed with real-looking dummy data** — no empty/lorem-only placeholders.
+2. All tables must have proper headers, hover row states, pagination, search/filter, and empty-state illustration when no data.
+3. All forms must have proper labels, validation messages, disabled/loading button states.
+4. All charts must be responsive and match their section's color theme.
+5. Consistent spacing, border-radius (rounded-xl style), and shadow system across all cards.
+6. Smooth hover/transition effects on all buttons, cards, and sidebar links.
+7. Fully responsive: sidebar collapses to a mobile drawer/hamburger on small screens for both User and Admin sections; navbar collapses to hamburger on Public pages.
+8. Add subtle page-load and route-transition animations.
+9. Include a global Toast/notification system for success, error, and info messages triggered from actions (login success, upload success, delete confirmation, etc.).
+10. Use realistic mock JSON datasets (at least 8-10 rows for every table, 10+ data points for every chart) so the app looks like a live, populated product — not a template.
+
+Build the entire project end-to-end according to this exact structure, exact color codes, and exact page/component breakdown. Do not skip any file listed above.
